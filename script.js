@@ -221,16 +221,272 @@ function initEffects() {
   onScroll();
 }
 
+// ===== Motion layer: preloader, cursor glow, staggered reveal, card tilt =====
+function initPreloader() {
+  const el = document.createElement("div");
+  el.id = "preloader";
+  el.innerHTML =
+    '<div class="loader-ring"></div><div class="loader-text">UMAR</div>';
+  document.body.appendChild(el);
+
+  let done = false;
+  function hide() {
+    if (done) return;
+    done = true;
+    el.classList.add("hide");
+    setTimeout(function () {
+      el.remove();
+    }, 700);
+  }
+  if (document.readyState === "complete") setTimeout(hide, 500);
+  else
+    window.addEventListener("load", function () {
+      setTimeout(hide, 400);
+    });
+  setTimeout(hide, 2500); // safety net
+}
+
+function initMotion() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // staggered reveal for cards, footer columns and social icons
+  const items = document.querySelectorAll(
+    "main .row > .col-12.col-md-6, .footer > div, .social-links a",
+  );
+  items.forEach(function (el, i) {
+    el.classList.add("reveal-item");
+    el.style.transitionDelay = (i % 4) * 120 + "ms";
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) {
+      el.classList.add("visible");
+    });
+  }
+
+  if (reduce || !mouse) return;
+
+  // cursor spotlight
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow";
+  document.body.appendChild(glow);
+  window.addEventListener(
+    "mousemove",
+    function (e) {
+      glow.style.transform =
+        "translate(" + e.clientX + "px," + e.clientY + "px)";
+      glow.classList.add("on");
+    },
+    { passive: true },
+  );
+  document.addEventListener("mouseleave", function () {
+    glow.classList.remove("on");
+  });
+
+  // 3D tilt on project cards
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform =
+        "perspective(800px) rotateX(" +
+        -y * 8 +
+        "deg) rotateY(" +
+        x * 8 +
+        "deg) translateY(-8px)";
+    });
+    card.addEventListener("mouseleave", function () {
+      card.style.transform = "";
+    });
+  });
+}
+
+// ===== Motion layer: loader, particles, cursor glow, card tilt, staggered reveal =====
+function initMotion() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // preloader
+  const loader = document.getElementById("loader");
+  if (loader) {
+    const hide = function () {
+      setTimeout(function () {
+        loader.classList.add("hide");
+      }, 500);
+    };
+    if (document.readyState === "complete") hide();
+    else window.addEventListener("load", hide);
+  }
+
+  // staggered reveal for project cards
+  const items = document.querySelectorAll("#projects ~ section .col-md-6");
+  items.forEach(function (el, i) {
+    el.classList.add("reveal-item");
+    el.style.transitionDelay = (i % 2) * 0.15 + "s";
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) {
+      el.classList.add("visible");
+    });
+  }
+
+  // 3D tilt on project cards
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty(
+        "--ry",
+        ((e.clientX - r.left) / r.width - 0.5) * 10 + "deg",
+      );
+      card.style.setProperty(
+        "--rx",
+        (0.5 - (e.clientY - r.top) / r.height) * 8 + "deg",
+      );
+    });
+    card.addEventListener("mouseleave", function () {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+
+  if (reduce) return;
+
+  // cursor glow (mouse devices)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const glow = document.createElement("div");
+    glow.id = "cursor-glow";
+    document.body.appendChild(glow);
+    let gx = 0,
+      gy = 0,
+      tx = 0,
+      ty = 0;
+    window.addEventListener("mousemove", function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      glow.style.opacity = 1;
+    });
+    (function follow() {
+      gx += (tx - gx) * 0.12;
+      gy += (ty - gy) * 0.12;
+      glow.style.transform = "translate(" + gx + "px," + gy + "px)";
+      requestAnimationFrame(follow);
+    })();
+  }
+
+  // particle network background
+  const cv = document.createElement("canvas");
+  cv.id = "bg-canvas";
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let w,
+    h,
+    pts = [],
+    mouse = { x: -999, y: -999 };
+
+  function resize() {
+    w = cv.width = window.innerWidth;
+    h = cv.height = window.innerHeight;
+    const n = Math.min(70, Math.floor(w / 22));
+    pts = Array.from({ length: n }, function () {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+      };
+    });
+  }
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  resize();
+
+  (function draw() {
+    if (!document.hidden) {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.fillStyle = "rgba(170,107,228,0.7)";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j],
+            d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            ctx.strokeStyle = "rgba(156,151,241," + 0.22 * (1 - d / 130) + ")";
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 160) {
+          ctx.strokeStyle = "rgba(170,107,228," + 0.4 * (1 - dm / 160) + ")";
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+}
+
 // ===== Run everything once the page is ready =====
 // Each feature is wrapped so an error in one can never stop the others.
 document.addEventListener("DOMContentLoaded", function () {
-  [initMenu, initTyped, initSlider, initContactForm, initEffects].forEach(
-    function (fn) {
-      try {
-        fn();
-      } catch (err) {
-        console.error(fn.name + " failed:", err);
-      }
-    },
-  );
+  [
+    initPreloader,
+    initMenu,
+    initTyped,
+    initSlider,
+    initContactForm,
+    initEffects,
+    initMotion,
+  ].forEach(function (fn) {
+    try {
+      fn();
+    } catch (err) {
+      console.error(fn.name + " failed:", err);
+    }
+  });
 });
