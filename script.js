@@ -48,52 +48,58 @@ function initTyped() {
   });
 }
 
-// ===== Certificates slider: arrows + autoplay =====
-function initSlider() {
-  const radios = document.querySelectorAll('#slider input[type="radio"]');
-  const wrap = document.querySelector(".slider-wrap");
-  if (!radios.length || !wrap) return;
+// ===== Certificates: click to bring a certificate to the front =====
+function initCertificates() {
+  const items = document.querySelectorAll(".cert-item");
+  const box = document.getElementById("cert-lightbox");
+  if (!items.length || !box) return;
 
-  const nextBtn = wrap.querySelector(".next");
-  const prevBtn = wrap.querySelector(".prev");
+  document.body.appendChild(box); // keep it outside any animated section
+  const img = document.getElementById("lb-img");
+  const caption = document.getElementById("lb-caption");
   let current = 0;
-  let timer = null;
 
   function show(i) {
-    current = (i + radios.length) % radios.length;
-    radios[current].checked = true;
+    current = (i + items.length) % items.length;
+    const src = items[current].querySelector("img");
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+    caption.textContent =
+      src.alt + "  (" + (current + 1) + "/" + items.length + ")";
+  }
+  function open(i) {
+    show(i);
+    box.classList.add("open");
+    box.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lb-open");
+  }
+  function close() {
+    box.classList.remove("open");
+    box.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lb-open");
   }
 
-  function stop() {
-    if (timer) clearInterval(timer);
-  }
-
-  function start() {
-    stop();
-    timer = setInterval(function () {
-      show(current + 1);
-    }, 3500);
-  }
-
-  radios.forEach(function (r, i) {
-    r.addEventListener("change", function () {
-      current = i;
+  items.forEach(function (el, i) {
+    el.addEventListener("click", function () {
+      open(i);
     });
   });
-
-  if (nextBtn)
-    nextBtn.addEventListener("click", function () {
-      show(current + 1);
-    });
-  if (prevBtn)
-    prevBtn.addEventListener("click", function () {
-      show(current - 1);
-    });
-
-  wrap.addEventListener("mouseenter", stop);
-  wrap.addEventListener("mouseleave", start);
-
-  start();
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-next").addEventListener("click", function () {
+    show(current + 1);
+  });
+  box.querySelector(".lb-prev").addEventListener("click", function () {
+    show(current - 1);
+  });
+  box.addEventListener("click", function (e) {
+    if (e.target === box) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(current + 1);
+    if (e.key === "ArrowLeft") show(current - 1);
+  });
 }
 
 // ===== Contact form: EmailJS =====
@@ -142,9 +148,7 @@ function initEffects() {
   document.documentElement.classList.add("js");
 
   // reveal sections as they scroll into view
-  const targets = document.querySelectorAll(
-    "main > section:not(.cert-section), footer",
-  );
+  const targets = document.querySelectorAll("main > section, footer");
   targets.forEach(function (el) {
     el.classList.add("reveal");
   });
@@ -478,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initPreloader,
     initMenu,
     initTyped,
-    initSlider,
+    initCertificates,
     initContactForm,
     initEffects,
     initMotion,

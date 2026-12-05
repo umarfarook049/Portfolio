@@ -67,7 +67,7 @@
           <div>and i am a passionate</div>
           <span id="element"></span>
           <div class="buttons">
-            <a href="Shaik_Umar_Farook.pdf" download="Umar_Farook"
+            <a href="Umar_Farook.pdf" download="Umar_Farook"
               ><button class="btns">Download Resume</button></a
             >
             <a href="https://github.com/umarfarook049"
@@ -184,83 +184,139 @@
         <div class="container">
           <h1 class="text-center mb-3">Certifications</h1>
           <br />
-          <div class="row">
-            <div class="slider-wrap">
-              <section id="slider">
-                <input type="radio" id="s1" name="slider" checked />
-                <input type="radio" id="s2" name="slider" />
-                <input type="radio" id="s3" name="slider" />
-                <input type="radio" id="s4" name="slider" />
-                <input type="radio" id="s5" name="slider" />
-                <input type="radio" id="s6" name="slider" />
-                <input type="radio" id="s7" name="slider" />
-                <input type="radio" id="s8" name="slider" />
-                <input type="radio" id="s9" name="slider" />
-                <input type="radio" id="s10" name="slider" />
+          <div class="cert-grid">
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Certificate 1"
+            >
+              <img
+                src="./images/Certificates/1.png"
+                alt="Certificate 1"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Certificate 2"
+            >
+              <img
+                src="./images/Certificates/ass.png"
+                alt="Certificate 2"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Azure certificate"
+            >
+              <img
+                src="./images/Certificates/azure.png"
+                alt="Azure certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Devtown certificate"
+            >
+              <img
+                src="./images/Certificates/Devtown.jpg"
+                alt="Devtown certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View NPTEL certificate"
+            >
+              <img
+                src="./images/Certificates/NPTEL.png"
+                alt="NPTEL certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Salesforce certificate"
+            >
+              <img
+                src="./images/Certificates/salesforce.png"
+                alt="Salesforce certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Coursera certificate"
+            >
+              <img
+                src="./images/Certificates/coursera certi.png"
+                alt="Coursera certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Full Stack certificate"
+            >
+              <img
+                src="./images/Certificates/Full Stack.jpg"
+                alt="Full Stack certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View IIT certificate"
+            >
+              <img
+                src="./images/Certificates/iit.jpg"
+                alt="IIT certificate"
+                loading="lazy"
+              />
+            </button>
+            <button
+              type="button"
+              class="cert-item"
+              aria-label="View Java internship certificate"
+            >
+              <img
+                src="./images/Certificates/Java intern.jpg"
+                alt="Java internship certificate"
+                loading="lazy"
+              />
+            </button>
+          </div>
 
-                <label for="s1" id="slide1"
-                  ><img src="./images/Certificates/1.png" alt="Certificate 1"
-                /></label>
-                <label for="s2" id="slide2"
-                  ><img src="./images/Certificates/ass.png" alt="Certificate 2"
-                /></label>
-                <label for="s3" id="slide3"
-                  ><img
-                    src="./images/Certificates/azure.png"
-                    alt="Azure certificate"
-                /></label>
-                <label for="s4" id="slide4"
-                  ><img
-                    src="./images/Certificates/Devtown.jpg"
-                    alt="Devtown certificate"
-                /></label>
-                <label for="s5" id="slide5"
-                  ><img
-                    src="./images/Certificates/NPTEL.png"
-                    alt="NPTEL certificate"
-                /></label>
-                <label for="s6" id="slide6"
-                  ><img
-                    src="./images/Certificates/salesforce.png"
-                    alt="Salesforce certificate"
-                /></label>
-                <label for="s7" id="slide7"
-                  ><img
-                    src="./images/Certificates/coursera certi.png"
-                    alt="Coursera certificate"
-                /></label>
-                <label for="s8" id="slide8"
-                  ><img
-                    src="./images/Certificates/Full Stack.jpg"
-                    alt="Full Stack certificate"
-                /></label>
-                <label for="s9" id="slide9"
-                  ><img
-                    src="./images/Certificates/iit.jpg"
-                    alt="IIT certificate"
-                /></label>
-                <label for="s10" id="slide10"
-                  ><img
-                    src="./images/Certificates/Java intern.jpg"
-                    alt="Java internship certificate"
-                /></label>
-              </section>
-
-              <button
-                type="button"
-                class="slider-btn prev"
-                aria-label="Previous certificate"
-              >
-                &#10094;
-              </button>
-              <button
-                type="button"
-                class="slider-btn next"
-                aria-label="Next certificate"
-              >
-                &#10095;
-              </button>
-            </div>
+          <div id="cert-lightbox" class="lightbox" aria-hidden="true">
+            <button type="button" class="lb-close" aria-label="Close">
+              &times;
+            </button>
+            <button
+              type="button"
+              class="lb-nav lb-prev"
+              aria-label="Previous certificate"
+            >
+              &#10094;
+            </button>
+            <img id="lb-img" src="" alt="" />
+            <button
+              type="button"
+              class="lb-nav lb-next"
+              aria-label="Next certificate"
+            >
+              &#10095;
+            </button>
+            <p id="lb-caption"></p>
           </div>
         </div>
       </section>
@@ -302,29 +358,32 @@
                     <a
                       href="https://github.com/umarfarook049/EMS_Java_Full_Stack"
                       target="_blank"
-                    >
-                      <i class="bi bi-github text-dark projectIcon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-github text-dark projectIcon"></i
+                    ></a>
                     <a
                       href="https://ems-java-full-stack.vercel.app/login"
                       target="_blank"
-                    >
-                      <i class="bi bi-link-45deg text-dark projectIcon"></i>
-                    </a>
-
-                    <a href="https://youtu.be/MbqDk3DoKRM" target="_blank">
-                      <i class="bi bi-youtube youtubeicon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-link-45deg text-dark projectIcon"></i
+                    ></a>
+                    <a
+                      href="https://youtu.be/MbqDk3DoKRM"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-youtube youtubeicon"></i
+                    ></a>
                   </div>
                 </div>
               </div>
             </div>
+
             <div class="col-12 col-md-6 mb-3">
               <div class="card mb-3 shadow h-100">
                 <img
                   src="./images/Projects/simple_ai_assistant.png"
                   class="card-img-top"
-                  alt="Employee Management System"
+                  alt="Simple AI Assistant"
                 />
                 <div class="card-body">
                   <h5 class="card-title text-center">
@@ -350,13 +409,15 @@
                     <a
                       href="https://github.com/umarfarook049/Simple-AI-Assistant"
                       target="_blank"
-                    >
-                      <i class="bi bi-github text-dark projectIcon"></i>
-                    </a>
-
-                    <a href="https://youtu.be/MbqDk3DoKRM" target="_blank">
-                      <i class="bi bi-youtube youtubeicon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-github text-dark projectIcon"></i
+                    ></a>
+                    <a
+                      href="https://youtu.be/MbqDk3DoKRM"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-youtube youtubeicon"></i
+                    ></a>
                   </div>
                 </div>
               </div>
@@ -388,13 +449,15 @@
                     <a
                       href="https://github.com/deepaksreeram/Grocery_App"
                       target="_blank"
-                    >
-                      <i class="bi bi-github text-dark projectIcon"></i>
-                    </a>
-
-                    <a href="https://youtu.be/W91FVeEuNy0" target="_blank">
-                      <i class="bi bi-youtube youtubeicon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-github text-dark projectIcon"></i
+                    ></a>
+                    <a
+                      href="https://youtu.be/W91FVeEuNy0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-youtube youtubeicon"></i
+                    ></a>
                   </div>
                 </div>
               </div>
@@ -427,18 +490,21 @@
                     <a
                       href="https://github.com/umarfarook049/FlipkartClone"
                       target="_blank"
-                    >
-                      <i class="bi bi-github text-dark projectIcon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-github text-dark projectIcon"></i
+                    ></a>
                     <a
                       href="https://umarfarook049.github.io/FlipkartClone/"
                       target="_blank"
-                    >
-                      <i class="bi bi-link-45deg text-dark projectIcon"></i>
-                    </a>
-                    <a href="https://youtu.be/W91FVeEuNy0" target="_blank">
-                      <i class="bi bi-youtube youtubeicon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-link-45deg text-dark projectIcon"></i
+                    ></a>
+                    <a
+                      href="https://youtu.be/W91FVeEuNy0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-youtube youtubeicon"></i
+                    ></a>
                   </div>
                 </div>
               </div>
@@ -472,18 +538,21 @@
                     <a
                       href="https://github.com/umarfarook049/RPS-Game"
                       target="_blank"
-                    >
-                      <i class="bi bi-github text-dark projectIcon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-github text-dark projectIcon"></i
+                    ></a>
                     <a
                       href="https://umarfarook049.github.io/RPS-Game/"
                       target="_blank"
-                    >
-                      <i class="bi bi-link-45deg text-dark projectIcon"></i>
-                    </a>
-                    <a href="https://youtu.be/W91FVeEuNy0" target="_blank">
-                      <i class="bi bi-youtube youtubeicon"></i>
-                    </a>
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-link-45deg text-dark projectIcon"></i
+                    ></a>
+                    <a
+                      href="https://youtu.be/W91FVeEuNy0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><i class="bi bi-youtube youtubeicon"></i
+                    ></a>
                   </div>
                 </div>
               </div>
