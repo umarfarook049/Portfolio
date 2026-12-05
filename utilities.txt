@@ -1,3 +1,7 @@
 const PUBLIC_KEY = "BJZbwoe2t-qrYCXjV";
 const SERVICE_ID = "service_zhvwxvg";
 const TEMPLATE_ID = "template_rmoapxo";
+snapchat username = umar_049
+facebook  = https://www.facebook.com/profile.php?id=100009591080253
+instagram username = its_umar_farook
+LinkedIn username = umar-farook-68b78a248
